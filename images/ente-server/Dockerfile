@@ -1,7 +1,7 @@
 # renovate: ente-commit
 ARG ENTE_SERVER_COMMIT=03e9a7b7f54f6b24f5db3696f161d2a528f6b44c
 
-FROM golang:1.26.11-alpine3.23 AS builder
+FROM golang:1.27.4-alpine3.23 AS builder
 ARG ENTE_SERVER_COMMIT
 ENV CGO_ENABLED=0
 RUN apk add --no-cache git
@@ -17,7 +17,7 @@ RUN go mod download
 RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -o museum cmd/museum/main.go
 
-FROM alpine:3.22
+FROM alpine:3.24
 ARG ENTE_SERVER_COMMIT
 ENV GIT_COMMIT=$ENTE_SERVER_COMMIT
 # The runtime base lags Alpine's package errata (OpenSSL, zlib, ...). Apply
