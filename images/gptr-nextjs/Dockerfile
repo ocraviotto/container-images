@@ -14,7 +14,7 @@
 # production image (`next build` + `next start`) without pruning the PWA
 # plugin. See images/gptr-nextjs/README.md for details.
 
-FROM node:24.22.3-alpine AS builder
+FROM node:24.23.0-alpine AS builder
 # renovate: packageName=assafelovic/gpt-researcher
 ARG GPTR_VERSION=v3.8.0
 RUN apk add --no-cache git
@@ -68,7 +68,7 @@ RUN npm run build
 # production dependency now, so next.config.mjs still loads at startup.
 RUN npm prune --omit=dev
 
-FROM node:24.22.3-alpine AS runner
+FROM node:24.23.0-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/frontend/nextjs/package.json ./
