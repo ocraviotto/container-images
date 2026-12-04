@@ -16,7 +16,7 @@
 # renovate: packageName=xberg-io/html-to-markdown datasource=github-releases
 ARG HTML_TO_MARKDOWN_VERSION=v3.24.0
 
-FROM alpine:3.24.4 AS source
+FROM alpine:3.25.0 AS source
 ARG HTML_TO_MARKDOWN_VERSION
 RUN apk add --no-cache git
 WORKDIR /src
@@ -25,7 +25,7 @@ RUN git init -q \
     && git fetch -q --depth 1 origin "${HTML_TO_MARKDOWN_VERSION}" \
     && git checkout -q FETCH_HEAD
 
-FROM node:24.22.3-alpine3.23 AS assets
+FROM node:24.23.0-alpine3.23 AS assets
 WORKDIR /assets
 COPY package.json prepare-demo.mjs ./
 COPY --from=source /src/docs-site/public/demo/index.html /src/docs-site/public/demo/script.js ./
