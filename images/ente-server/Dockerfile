@@ -17,7 +17,7 @@ RUN go mod download
 RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -o museum cmd/museum/main.go
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG ENTE_SERVER_COMMIT
 ENV GIT_COMMIT=$ENTE_SERVER_COMMIT
 # The runtime base lags Alpine's package errata (OpenSSL, zlib, ...). Apply
