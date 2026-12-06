@@ -22,12 +22,13 @@ USER root
 # renovate: packageName=opencode-ai datasource=npm
 ARG OPENCODE_VERSION=1.18.31
 
-# The upstream base image can predate Alpine's zlib 1.4-r0 security update
-# (CVE-2026-4738). Pull the fixed package in explicitly. git is also upgraded:
-# the base image still ships 2.54.0-r0, which has three fixable HIGH CVEs
-# (CVE-2026-105437, CVE-2026-111760, CVE-2026-114466).
+# The upstream base image can predate Alpine's security updates: zlib 1.4-r0
+# (CVE-2026-4738), busybox 1.37.0-r31 (CVE-2026-140044) and OpenSSL 3.5.9
+# (CVE-2026-107494, CVE-2026-124709). Pull the fixed packages in explicitly.
+# git is also upgraded: the base image still ships 2.54.0-r0, which has three
+# fixable HIGH CVEs (CVE-2026-105437, CVE-2026-111760, CVE-2026-114466).
 RUN apk add --no-cache libc6-compat bash \
-    && apk upgrade --no-cache zlib git \
+    && apk upgrade --no-cache zlib git busybox busybox-binsh ssl_client libcrypto3 libssl3 \
     && npm install --global --omit=dev "opencode-ai@${OPENCODE_VERSION}" \
     && test -x /usr/local/bin/opencode \
     && /usr/local/bin/opencode --version
