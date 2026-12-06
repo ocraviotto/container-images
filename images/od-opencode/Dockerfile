@@ -63,22 +63,25 @@ RUN set -eu; \
     for pkg in cross-spawn ws tar; do \
         dests="$(find /app/apps/daemon/node_modules/.pnpm -maxdepth 3 -type d -path "*/node_modules/$pkg")"; \
         test -n "$dests"; \
+        case "$pkg" in \
+            cross-spawn) want="${CROSS_SPAWN_VERSION}" ;; \
+            ws) want="${WS_VERSION}" ;; \
+            tar) want="${TAR_VERSION}" ;; \
+        esac; \
         for dest in $dests; do \
             rm -rf "$dest"; \
             cp -a "$overlay/node_modules/$pkg" "$dest"; \
             chown -R open-design:open-design "$dest"; \
+            got="$(node -p "require('$dest/package.json').version")"; \
+            test "$got" = "$want"; \
+            node -e "require('$dest')"; \
         done; \
     done; \
     rm -rf "$overlay"; \
     rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm; \
     /usr/local/bin/opencode --version; \
-    for spec in "cross-spawn:${CROSS_SPAWN_VERSION}" "ws:${WS_VERSION}" "tar:${TAR_VERSION}"; do \
-        name="${spec%%:*}"; \
-        want="${spec#*:}"; \
-        got="$(node -p "require('/app/apps/daemon/node_modules/${name}/package.json').version")"; \
-        test "$got" = "$want"; \
-    done; \
-    node -e 'require("/app/apps/daemon/node_modules/cross-spawn"); require("/app/apps/daemon/node_modules/ws"); require("/app/apps/daemon/node_modules/tar");'
+    test -e /app/apps/daemon/node_modules/tar; \
+    node -e 'require("/app/apps/daemon/node_modules/tar")'
 
 # The daemon resolves the byok-opencode runtime from VELA_OPENCODE_BIN first
 # (apps/daemon/src/runtimes/executables.ts -> resolveAmrOpenCodeExecutable).
