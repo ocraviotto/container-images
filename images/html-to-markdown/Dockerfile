@@ -49,10 +49,12 @@ COPY --from=assets /assets/node_modules/@fontsource-variable/exo-2/LICENSE /usr/
 COPY --from=assets /assets/node_modules/@fontsource/jetbrains-mono/LICENSE /usr/share/nginx/html/fonts/OFL-JetBrains-Mono.txt
 
 # The nginx base image can predate Alpine's security updates: zlib 1.4-r0
-# (CVE-2026-4738) and OpenSSL 3.5.9-r1 (CVE-2026-95691, CVE-2026-95692,
-# CVE-2026-107496, CVE-2026-88823). Pull the fixed packages in explicitly.
+# (CVE-2026-4738), OpenSSL 3.5.9-r1 (CVE-2026-95691, CVE-2026-95692,
+# CVE-2026-107496, CVE-2026-88823) and busybox 1.37.0-r31
+# (CVE-2026-140044). Pull the fixed packages in explicitly; the busybox
+# subpackages have to be named individually.
 USER root
-RUN apk upgrade --no-cache zlib libcrypto3 libssl3
+RUN apk upgrade --no-cache zlib libcrypto3 libssl3 busybox busybox-binsh ssl_client
 
 # The base image already runs as an unprivileged user; make it explicit so
 # Dockerfile config scans can see the runtime user.
