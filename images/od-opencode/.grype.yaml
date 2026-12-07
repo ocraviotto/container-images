@@ -118,3 +118,45 @@ ignore:
   - vulnerability: GO-2026-6613
   - vulnerability: GO-2026-6617
   - vulnerability: GO-2026-6809
+
+  # tar 7.5.24 fixes CVE-2026-140242. The findings below are fixed only in
+  # tar 8.0.x; tar 8 removes the Node.js stream API that the daemon's archive
+  # installers use. Time-boxed until upstream refreshes or the daemon migrates.
+  - vulnerability: CVE-2026-140229
+    include-aliases: true
+  - vulnerability: CVE-2026-140230
+    include-aliases: true
+  - vulnerability: CVE-2026-140231
+    include-aliases: true
+  - vulnerability: CVE-2026-140234
+    include-aliases: true
+  - vulnerability: CVE-2026-140235
+    include-aliases: true
+  - vulnerability: CVE-2026-140236
+    include-aliases: true
+  - vulnerability: CVE-2026-140238
+    include-aliases: true
+  - vulnerability: CVE-2026-140239
+    include-aliases: true
+  - vulnerability: CVE-2026-140240
+    include-aliases: true
+  - vulnerability: CVE-2026-140241
+    include-aliases: true
+  - vulnerability: CVE-2026-140244
+    include-aliases: true
+  - vulnerability: CVE-2026-140245
+    include-aliases: true
+  - vulnerability: CVE-2026-140246
+    include-aliases: true
+  - vulnerability: CVE-2026-140247
+    include-aliases: true
+  - vulnerability: CVE-2026-140248
+    include-aliases: true
+  - vulnerability: CVE-2026-140249
+    include-aliases: true
+  - vulnerability: CVE-2026-140250
+    include-aliases: true
+  - vulnerability: CVE-2026-140251
+    include-aliases: true
+  - vulnerability: CVE-2026-140252
+    include-aliases: true
