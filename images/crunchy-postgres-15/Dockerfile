@@ -1,4 +1,4 @@
-ARG BASE_POSTGRES_VERSION=15
+ARG BASE_POSTGRES_VERSION=19
 # renovate: packageName=image-crunchy-postgres-15 datasource=custom.crunchyPostgres
 ARG PGO_IMAGE_VERSION=ubi9-15.20-2647
 ARG REGISTRY=registry.developers.crunchydata.com/crunchydata/crunchy-postgres
