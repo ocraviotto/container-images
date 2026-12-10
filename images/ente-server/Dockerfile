@@ -1,5 +1,5 @@
 # renovate: ente-commit
-ARG ENTE_SERVER_COMMIT=f46a0a07e49e1cc48b126395bfbcedb7d9b55559
+ARG ENTE_SERVER_COMMIT=9f6abc6ae49fcfa5921cb0cab06cfdb54cbea9b7
 
 FROM golang:1.26.11-alpine3.23 AS builder
 ARG ENTE_SERVER_COMMIT
