@@ -2,7 +2,7 @@
 // (tar.x({...}) piped into stream.pipeline). tar 8 exposes extract() as an
 // async function that reads a file path or input instead of returning a
 // Writable stream. Rewrite those compiled call sites after the tar overlay
-// is installed; any unpatched tar import fails the build loudly.
+// is installed; any unpatched tar stream import fails the build loudly.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -112,7 +112,11 @@ for (const path of walk(distDir)) {
   if (!TAR_IMPORT.test(original)) continue;
   const { source: updated, count } = patchTarStreams(path, original);
   if (count === 0) {
-    throw new Error(`${path}: imports tar but no stream extraction call was patched`);
+    if (/\b(?:createReadStream|pipeline)\b/.test(original)) {
+      throw new Error(`${path}: imports tar and uses stream helpers, but no supported extraction call was patched`);
+    }
+    console.log(`no tar stream extraction call in ${path}; leaving unchanged`);
+    continue;
   }
   writeFileSync(path, updated);
   const check = spawnSync(process.execPath, ['--check', path], { encoding: 'utf8' });
