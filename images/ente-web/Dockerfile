@@ -30,7 +30,7 @@ RUN npm run build:paste
 RUN npm run build:locker
 RUN npm run build:memories
 
-FROM nginx/nginx-unprivileged:1.31.10-alpine-slim
+FROM nginx/nginx-unprivileged:1.31.11-alpine-slim
 USER root
 # The runtime base lags Alpine's package errata; apply the updates at build
 # time, then drop to the unprivileged nginx user.
