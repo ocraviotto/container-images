@@ -11,7 +11,8 @@
 # constrained by the gpt-researcher packageRule in renovate.json; update the
 # Dockerfile and that rule together.
 
-ARG GPTR_VERSION=v3.8.0
+# renovate: packageName=assafelovic/gpt-researcher
+ARG GPTR_VERSION=v3.8.1
 
 # Held to the Python 3.13 line: unstructured >=0.24.1 (the fix for
 # GHSA-4mvj-m6j5-pmf7) declares requires-python <3.14. Renovate enforces the
@@ -74,6 +75,13 @@ EXPOSE ${PORT}
 
 ARG WORKERS=1
 ENV WORKERS=${WORKERS}
+
+# The slim base image can ship Debian packages that predate security updates.
+# Pull the bookworm fixes at build time so Trivy/Grype do not flag stale
+# libpam, libzstd, shadow-utils or zlib packages.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN useradd -ms /bin/bash gpt-researcher \
     && chown -R gpt-researcher:gpt-researcher /usr/src/app \
