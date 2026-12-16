@@ -3,7 +3,7 @@ ARG ENTE_SERVER_COMMIT=d66d2f3ec56c768b76f24320b4acb8c3911a386b
 
 # golang:1.26.12 carries stdlib fixes for CVE-2026-97044, CVE-2026-97047,
 # CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053.
-FROM golang:1.26.12-alpine3.23 AS builder
+FROM golang:1.26.12-alpine3.25 AS builder
 ARG ENTE_SERVER_COMMIT
 ENV CGO_ENABLED=0
 RUN apk add --no-cache git
