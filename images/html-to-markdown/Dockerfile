@@ -16,7 +16,7 @@
 # renovate: packageName=xberg-io/html-to-markdown datasource=github-releases
 ARG HTML_TO_MARKDOWN_VERSION=v4.1.0
 
-FROM alpine:3.25.0 AS source
+FROM alpine:3.25.1 AS source
 ARG HTML_TO_MARKDOWN_VERSION
 RUN apk add --no-cache git
 WORKDIR /src
