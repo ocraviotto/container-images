@@ -1,5 +1,5 @@
 # renovate: ente-commit
-ARG ENTE_WEB_REF=40ac67ea1e42afbf054eff1ff216eec142090e37
+ARG ENTE_WEB_REF=d66d2f3ec56c768b76f24320b4acb8c3911a386b
 
 FROM node:24 AS builder
 ARG ENTE_WEB_REF
