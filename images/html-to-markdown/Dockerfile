@@ -14,7 +14,7 @@
 # is installed at a pinned version instead.
 
 # renovate: packageName=xberg-io/html-to-markdown datasource=github-releases
-ARG HTML_TO_MARKDOWN_VERSION=v4.1.0
+ARG HTML_TO_MARKDOWN_VERSION=v4.2.0
 
 FROM alpine:3.25.1 AS source
 ARG HTML_TO_MARKDOWN_VERSION
