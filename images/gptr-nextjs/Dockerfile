@@ -27,12 +27,19 @@ WORKDIR /app/frontend/nextjs
 # the app's existing 18 line: Next 15.5.28's peer range supports React 18.2+,
 # so forcing React 19 would add unrelated type/runtime breakage.
 #
-# Overrides: undici is a runtime dependency; postcss is pinned by Next and is
-# also a direct devDependency (so it is overridden under next).
-# serialize-javascript comes in through workbox/PWA and must be >= 7.1.3.
-# csstype 3.2 added the CSS `path-length` property to CSS.Properties; its
-# "none" value is incompatible with framer-motion 9's MotionStyle and breaks
-# `next build` type checking. Stay on the last 3.1 release.
+# Overrides:
+# - jsdom 29.1.1 is what isomorphic-dompurify 3.x requires; upstream's
+#   25.0.1 override pulled parse5 7.x, which carries CVE-2026-133245 (DoS via
+#   malformed Unicode surrogates), fixed in 8.1.1.
+# - parse5 is pinned to 8.1.1 to take the fix on jsdom's 8.x line.
+# - undici is a runtime dependency via jsdom; jsdom 29 requires ^7.25.0, so
+#   the override moves from 6.x to the latest 7.x.
+# - postcss is pinned by Next and is also a direct devDependency (so it is
+#   overridden under next).
+# - serialize-javascript comes in through workbox/PWA and must be >= 7.1.3.
+# - csstype 3.2 added the CSS `path-length` property to CSS.Properties; its
+#   "none" value is incompatible with framer-motion 9's MotionStyle and breaks
+#   `next build` type checking. Stay on the last 3.1 release.
 #
 # @ducanh2912/next-pwa moves to dependencies: next.config.mjs imports it at
 # startup, so it must survive the production prune below.
@@ -46,7 +53,9 @@ RUN node -e ' \
       p.devDependencies["eslint-config-next"] = "15.5.28"; \
     } \
     p.overrides = Object.assign({}, p.overrides, { \
-      undici: "6.29.1", \
+      undici: "7.30.5", \
+      jsdom: "29.1.1", \
+      parse5: "8.1.1", \
       "serialize-javascript": "7.1.3", \
       csstype: "3.1.3", \
     }); \
