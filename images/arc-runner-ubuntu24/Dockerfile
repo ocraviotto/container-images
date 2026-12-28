@@ -30,7 +30,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27.5 AS containerd-build
 ARG TARGETOS
 ARG TARGETARCH
 # renovate: packageName=containerd/containerd
-ARG CONTAINERD_VERSION=2.4.3
+ARG CONTAINERD_VERSION=2.4.4
 
 RUN set -eux; \
     git clone --depth 1 --branch "v${CONTAINERD_VERSION}" https://github.com/containerd/containerd.git /src; \
@@ -51,7 +51,7 @@ FROM golang:1.27.5-trixie AS runc-build
 
 ARG TARGETARCH
 # renovate: packageName=opencontainers/runc
-ARG RUNC_VERSION=1.5.3
+ARG RUNC_VERSION=1.5.4
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
