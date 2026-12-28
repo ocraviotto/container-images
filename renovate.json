@@ -283,7 +283,7 @@
       "allowedVersions": "/^1\\.26\\./"
     },
     {
-      "description": "Hold the ente-server builder to the Go line upstream pins; minor toolchain bumps are deliberate, as for contour-authserver.",
+      "description": "Hold the ente-server builder to the Go 1.27 line upstream pins; minor toolchain bumps are deliberate, as for contour-authserver.",
       "matchFileNames": [
         "images/ente-server/Dockerfile"
       ],
@@ -293,7 +293,7 @@
       "matchPackageNames": [
         "golang"
       ],
-      "allowedVersions": "/^1\\.26\\./"
+      "allowedVersions": "/^1\\.27\\./"
     },
     {
       "description": "Hold the ente-web runtime to the current nginx minor line. Patch releases such as 1.31.10 apply automatically; a new nginx minor can change config defaults and is a deliberate change.",
