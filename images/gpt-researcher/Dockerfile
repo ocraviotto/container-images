@@ -12,7 +12,7 @@
 # Dockerfile and that rule together.
 
 # renovate: packageName=assafelovic/gpt-researcher
-ARG GPTR_VERSION=v3.8.1
+ARG GPTR_VERSION=v3.9.1
 
 # Held to the Python 3.13 line: unstructured >=0.24.1 (the fix for
 # GHSA-4mvj-m6j5-pmf7) declares requires-python <3.14. Renovate enforces the
