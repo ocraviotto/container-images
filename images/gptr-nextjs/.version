@@ -1,2 +1,2 @@
 # renovate: datasource=github-releases depName=gpt-researcher packageName=assafelovic/gpt-researcher
-GPTR_VERSION=v3.8.1
+GPTR_VERSION=v3.9.1
