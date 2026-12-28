@@ -55,7 +55,7 @@ ARG RUNC_VERSION=1.5.3
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        build-essential cargo ca-certificates clang curl git gperf lld pkg-config xz-utils \
+        build-essential cargo ca-certificates clang curl git gperf lld pkg-config rust-src xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
