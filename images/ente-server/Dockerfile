@@ -1,9 +1,9 @@
 # renovate: ente-commit
 ARG ENTE_SERVER_COMMIT=5261f96da23dea120fc97e0a652d41843858160c
 
-# golang:1.26.12 carries stdlib fixes for CVE-2026-97044, CVE-2026-97047,
-# CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053.
-FROM golang:1.26.12-alpine3.25 AS builder
+# Upstream builds with golang:1.27.5-alpine3.25 and the pinned commit's
+# go.mod requires go >= 1.27.0 (toolchain go1.27.5).
+FROM golang:1.27.5-alpine3.25 AS builder
 ARG ENTE_SERVER_COMMIT
 ENV CGO_ENABLED=0
 RUN apk add --no-cache git
@@ -13,9 +13,6 @@ RUN git init -q \
     && git fetch -q --depth 1 origin "${ENTE_SERVER_COMMIT}" \
     && git checkout -q FETCH_HEAD
 WORKDIR /etc/ente/server
-# Upstream pins golang.org/x/net v0.60.0; CVE-2026-78661 is fixed in v0.62.0,
-# and CVE-2026-97044 / CVE-2026-97047 are fixed in v0.64.0.
-RUN go get golang.org/x/net@v0.64.0
 RUN go mod download
 RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -o museum cmd/museum/main.go
