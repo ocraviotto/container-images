@@ -51,7 +51,7 @@ FROM golang:1.27.5-trixie AS runc-build
 
 ARG TARGETARCH
 # renovate: packageName=opencontainers/runc
-ARG RUNC_VERSION=1.5.4
+ARG RUNC_VERSION=1.6.1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
