@@ -30,7 +30,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27.5 AS containerd-build
 ARG TARGETOS
 ARG TARGETARCH
 # renovate: packageName=containerd/containerd
-ARG CONTAINERD_VERSION=2.4.3
+ARG CONTAINERD_VERSION=2.4.4
 
 RUN set -eux; \
     git clone --depth 1 --branch "v${CONTAINERD_VERSION}" https://github.com/containerd/containerd.git /src; \
