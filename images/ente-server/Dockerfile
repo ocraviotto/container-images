@@ -1,5 +1,5 @@
 # renovate: ente-commit
-ARG ENTE_SERVER_COMMIT=5261f96da23dea120fc97e0a652d41843858160c
+ARG ENTE_SERVER_COMMIT=17b65cd6520a356056f9757d8f857ac3ec92ec50
 
 # Upstream builds with golang:1.27.5-alpine3.25 and the pinned commit's
 # go.mod requires go >= 1.27.0 (toolchain go1.27.5).
